@@ -65,9 +65,9 @@ void print_success() {
 }
 
 int main(int argc, char** argv) {
-  // if (argc == 1) {
-  //   return run_autograder();
-  // }
+  if (argc == 1) {
+    return run_autograder();
+  }
 
   bool read_stdin = false;
   std::string input;
@@ -111,7 +111,6 @@ int main(int argc, char** argv) {
   std::string dict_contents = read_stream(dict_stream);
 
   Timer tokenize_dict_timer { summary, "Tokenizing dictionary" };
-  std::cout << "yo hello wake up" << '\n';
   Corpus dictionary_tokens = tokenize(dict_contents);
   tokenize_dict_timer.stop();
   tokenize_dict_timer.set_trials(dictionary_tokens.size());
