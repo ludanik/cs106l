@@ -7,14 +7,16 @@
  *
  */
 
+#include <cstddef>
 #include <fstream>
 #include <iostream>
+#include <sstream>
 #include <queue>
 #include <set>
 #include <string>
 #include <unordered_set>
 
-std::string kYourName = "STUDENT TODO"; // Don't forget to change this!
+std::string kYourName = "Ian Ludanik"; // Don't forget to change this!
 
 /**
  * Takes in a file name and returns a set containing all of the applicant names as a set.
@@ -28,8 +30,53 @@ std::string kYourName = "STUDENT TODO"; // Don't forget to change this!
  * to also change the corresponding functions in `utils.h`.
  */
 std::set<std::string> get_applicants(std::string filename) {
-  // STUDENT TODO: Implement this function.
+  std::set<std::string> name_set; 
+
+  std::ifstream ifs("students.txt");
+
+  if (!ifs.is_open()) {
+    return name_set;
+  }
+
+  while (!ifs.eof()) {
+    std::string line;
+    std::getline(ifs, line);
+    if (!line.empty()) {
+      name_set.insert(line);
+    }
+  }
+
+  for (const auto& name : name_set) {
+    std::cout << name << "\n";
+  }
+
+  return name_set;
 }
+
+// compute initials
+std::string compute_initials(const std::string& name) {
+  // use stringstream to split spaces
+  std::stringstream ss(name);
+
+  std::string first;
+  std::string last;
+
+  ss >> first >> last;
+
+  std::cout << "first " << first << " last " << last << '\n';
+  
+  // assuming every name is perfectly formatted
+
+  if (first.empty() || last.empty()) {
+    return "";
+  }
+
+  std::string concat("AB");
+  concat.at(0) = first.at(0);
+  concat.at(1) = last.at(0);
+  
+  return concat;
+} 
 
 /**
  * Takes in a set of student names by reference and returns a queue of names
@@ -40,8 +87,22 @@ std::set<std::string> get_applicants(std::string filename) {
  * @return          A queue containing pointers to each matching name.
  */
 std::queue<const std::string*> find_matches(std::string name, std::set<std::string>& students) {
-  // STUDENT TODO: Implement this function.
+  std::queue<const std::string*> ptr_queue;
+
+  std::string my_initials = compute_initials(kYourName);
+
+  std::cout << my_initials << '\n';
+
+  for (const auto& name : students) {
+    std::cout << "name " << name << "\n";
+    if (compute_initials(name) == my_initials) {
+      ptr_queue.push(&name);
+    }
+  }
+
+  return ptr_queue;
 }
+
 
 /**
  * Takes in a queue of pointers to possible matches and determines the one true match!
@@ -54,7 +115,15 @@ std::queue<const std::string*> find_matches(std::string name, std::set<std::stri
  *                Will return "NO MATCHES FOUND." if `matches` is empty.
  */
 std::string get_match(std::queue<const std::string*>& matches) {
-  // STUDENT TODO: Implement this function.
+  if (matches.empty()) {
+    return "NO MATCHES FOUND.";
+  }
+
+  if (matches.back()->empty()) {
+    return "NO MATCHES FOUND.";
+  }
+
+  return *matches.back();
 }
 
 /* #### Please don't remove this line! #### */

@@ -3,6 +3,11 @@
  * Created by Fabio Ibanez with modifications by Jacob Roberts-Baca.
  */
 
+#include "class.h"
+
 void sandbox() {
-  // STUDENT TODO: Construct an instance of your class!
+  Pizza pizza;
+  pizza.set_sauce("mushroom sauce");
+
+  Pizza pizza2("olives", "medium");
 }
