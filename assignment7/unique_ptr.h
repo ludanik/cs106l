@@ -6,14 +6,15 @@
 namespace cs106l {
 
 /**
- * @brief A smart pointer that owns an object and deletes it when it goes out of scope.
- * @tparam T The type of the object to manage.
+ * @brief A smart pointer that owns an _object and deletes it when it goes out of scope.
+ * @tparam T The type of the _object to manage.
  * @note This class is a simpler version of `std::unique_ptr`.
  */
 template <typename T> class unique_ptr {
 private:
   /* STUDENT TODO: What data must a unique_ptr keep track of? */
-
+  T* _object;
+  
 public:
   /**
    * @brief Constructs a new `unique_ptr` from the given pointer.
@@ -21,16 +22,14 @@ public:
    * @note You should avoid using this constructor directly and instead use `make_unique()`.
    */
   unique_ptr(T* ptr) {
-    /* STUDENT TODO: Implement the constructor */
-    throw std::runtime_error("Not implemented: unique_ptr(T* ptr)");
+    this->_object = ptr;
   }
 
   /**
    * @brief Constructs a new `unique_ptr` from `nullptr`.
    */
   unique_ptr(std::nullptr_t) {
-    /* STUDENT TODO: Implement the nullptr constructor */
-    throw std::runtime_error("Not implemented: unique_ptr(std::nullptr_t)");
+    this->_object = nullptr;
   }
 
   /**
@@ -40,41 +39,37 @@ public:
   unique_ptr() : unique_ptr(nullptr) {}
 
   /**
-   * @brief Dereferences a `unique_ptr` and returns a reference to the object.
-   * @return A reference to the object.
+   * @brief Dereferences a `unique_ptr` and returns a reference to the _object.
+   * @return A reference to the _object.
    */
   T& operator*() {
-    /* STUDENT TODO: Implement the dereference operator */
-    throw std::runtime_error("Not implemented: operator*()");
+    return *(this->_object);
   }
 
   /**
-   * @brief Dereferences a `unique_ptr` and returns a const reference to the object.
-   * @return A const reference to the object.
+   * @brief Dereferences a `unique_ptr` and returns a const reference to the _object.
+   * @return A const reference to the _object.
    */
   const T& operator*() const {
-    /* STUDENT TODO: Implement the dereference operator (const) */
-    throw std::runtime_error("Not implemented: operator*() const");
+    return *(this->_object);
   }
 
   /**
-   * @brief Returns a pointer to the object managed by the `unique_ptr`.
-   * @note This allows for accessing the members of the managed object through the `->` operator.
-   * @return A pointer to the object.
+   * @brief Returns a pointer to the _object managed by the `unique_ptr`.
+   * @note This allows for accessing the members of the managed _object through the `->` operator.
+   * @return A pointer to the _object.
    */
   T* operator->() {
-    /* STUDENT TODO: Implement the arrow operator */
-    throw std::runtime_error("Not implemented: operator->()");
+    return this->_object;
   }
 
   /**
-   * @brief Returns a const pointer to the object managed by the `unique_ptr`.
-   * @note This allows for accessing the members of the managed object through the `->` operator.
-   * @return A const pointer to the object.
+   * @brief Returns a const pointer to the _object managed by the `unique_ptr`.
+   * @note This allows for accessing the members of the managed _object through the `->` operator.
+   * @return A const pointer to the _object.
    */
   const T* operator->() const {
-    /* STUDENT TODO: Implement the arrow operator */
-    throw std::runtime_error("Not implemented: operator->() const");
+    return this->_object;
   }
 
   /**
@@ -83,8 +78,7 @@ public:
    * @return `true` if the `unique_ptr` is non-null, `false` otherwise.
    */
   operator bool() const {
-    /* STUDENT TODO: Implement the boolean conversion operator */
-    throw std::runtime_error("Not implemented: operator bool() const");
+    return !(this->_object == nullptr);
   }
 
   /** STUDENT TODO: In the space below, do the following:
@@ -94,6 +88,38 @@ public:
    * - Implement the move constructor
    * - Implement the move assignment operator
    */
+
+  /*
+  ~unique_ptr(): Deallocates the pointer's memory
+  unique_ptr(const unique_ptr& other): Copies a unique pointer. Should be deleted.
+  unique_ptr& operator=(const unique_ptr& other): Copy assigns a unique pointer. Should be deleted.
+  unique_ptr(unique_ptr&& other): Moves a unique pointer.
+  unique_ptr& operator=(unique_ptr&& other): Move assigns a unique pointer.
+  */
+
+  ~unique_ptr() {
+    delete this->_object;
+  }
+
+  unique_ptr(const unique_ptr& other) = delete;
+  
+  unique_ptr& operator=(const unique_ptr& other) = delete;
+
+  unique_ptr(unique_ptr&& other) 
+    : _object(other._object)
+  {
+    other._object = nullptr;
+  }
+
+  unique_ptr& operator=(unique_ptr&& other) {
+    if (this == &other) return *this;
+
+    delete _object;
+
+    _object = other._object;
+    other._object = nullptr;
+    return *this;
+  }
 };
 
 /**

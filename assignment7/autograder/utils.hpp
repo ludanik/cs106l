@@ -218,5 +218,7 @@ int main(int argc, char* argv[]) {
     return 1;
   }
 
+  test_linked_list_example();
+
   return run_autograder();
 }

@@ -51,8 +51,21 @@ template <typename T> struct ListNode {
  * @return A `unique_ptr` to the head of the list.
  */
 template <typename T> cs106l::unique_ptr<ListNode<T>> create_list(const std::vector<T>& values) {
-  /* STUDENT TODO: Implement this method */
-  throw std::runtime_error("Not implemented: createList");
+  if (values.empty()) {
+    return nullptr;
+  }
+
+
+  cs106l::unique_ptr<ListNode<T>> head = nullptr;
+
+  for (int idx = values.size()-1; idx > -1; idx--) {
+    T value = values.at(idx);
+    cs106l::unique_ptr<ListNode<T>> node = cs106l::make_unique<ListNode<T>>(value);
+    node->next = std::move(head);
+    head = std::move(node);
+  }
+
+  return head;
 }
 
 /**
